@@ -43,3 +43,8 @@ export const createCourseValidation = z.object({
     semesterId: idSchema,
 });
 
+export const createFolderValidation = z.object({
+    name: nameSchema,
+    parentId: idSchema.nullable().optional(),
+});
+

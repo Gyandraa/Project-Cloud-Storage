@@ -6,7 +6,7 @@ export const registerLimiter = rateLimit({
     standardHeaders: true,
     legacyHeaders: false,
     message: {
-        message: "Terlalu banyak percobaan pendaftaran akun. Silakan coba lagi nanti.",
+        message: "Terlalu banyak percobaan, coba lagi nanti",
     },
 })
 
@@ -16,6 +16,6 @@ export const loginLimiter = rateLimit({
     standardHeaders: true,
     legacyHeaders: false,
     message: {
-        message: "Terlalu banyak percobaan login. Silakan coba lagi nanti.",
+        message: "Terlalu banyak percobaan, coba lagi nanti",
     },
 });

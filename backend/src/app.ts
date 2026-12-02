@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import authRoutes from "./modules/auth/auth.routes"
 import semesterRoutes from "./modules/semester/semester.routes"
 import coursesRoutes from "./modules/courses/courses.routes"
+import folderRoutes from "./modules/folder/folder.routes"
 
 const app = express();
 
@@ -29,6 +30,7 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/semester", semesterRoutes)
 app.use("/api/courses", coursesRoutes)
+app.use("/api/folder", folderRoutes)
 
 const PORT = process.env.PORT || 3001;
 
