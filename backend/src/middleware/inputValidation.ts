@@ -43,6 +43,16 @@ export const createCourseValidation = z.object({
     semesterId: idSchema,
 });
 
+export const createFileValidation = z.object({
+    name: nameSchema,
+    category: z.enum(["KULIAH", "UMUM"], {
+        message: "Kategori harus berupa KULIAH atau UMUM",
+    }),
+    courseId: idSchema,
+    folderId: idSchema
+
+})
+
 export const createFolderValidation = z.object({
     name: nameSchema,
     parentId: idSchema.nullable().optional(),
