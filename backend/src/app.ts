@@ -6,7 +6,7 @@ import authRoutes from "./modules/auth/auth.routes"
 import semesterRoutes from "./modules/semester/semester.routes"
 import coursesRoutes from "./modules/courses/courses.routes"
 import folderRoutes from "./modules/folder/folder.routes"
-
+import filesRoutes from "./modules/files/files.routes"
 const app = express();
 
 app.use(
@@ -31,6 +31,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/semester", semesterRoutes)
 app.use("/api/courses", coursesRoutes)
 app.use("/api/folder", folderRoutes)
+app.use("/api/files", filesRoutes)
 
 const PORT = process.env.PORT || 3001;
 
