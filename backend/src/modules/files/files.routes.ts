@@ -29,7 +29,7 @@ router.post("/", requireAuth, async (req: AuthRequest, res) => {
             folderId: validationResult.data.folderId
         })
 
-        return res.status(200).json({
+        return res.status(201).json({
             message: "File berhasil dibuat",
             data: createdFile
         })
