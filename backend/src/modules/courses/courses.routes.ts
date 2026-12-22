@@ -1,7 +1,7 @@
-import { createCourseValidation } from "../../middleware/inputValidation";
+import { createCourseValidation, renameValidation } from "../../middleware/inputValidation";
 import { Router } from "express";
 import { AuthRequest, requireAuth } from "../../middleware/requireAuth";
-import { createCourses, getCourses, deletedCourses } from "./courses.service";
+import { createCourses, getCourses, deletedCourses, updatedCourses } from "./courses.service";
 const router = Router()
 
 router.post("/", requireAuth, async (req: AuthRequest, res) => {
@@ -69,7 +69,7 @@ router.get("/:semesterId", requireAuth, async (req: AuthRequest, res) => {
         )
 
         return res.status(200).json({
-            message: "Berhasil mengambil semua courses",
+            message: "Berhasil mengambil  courses",
             data: getAllCourses
 
         })
@@ -116,5 +116,56 @@ router.delete("/:id", requireAuth, async (req: AuthRequest, res) => {
         });
     }
 })
+
+router.patch("/:id", requireAuth, async (req: AuthRequest, res) => {
+    try {
+        const validationResult = renameValidation.safeParse(req.body);
+
+        if (!validationResult.success) {
+            const firstError = validationResult.error.issues[0]?.message || "Input tidak valid";
+            return res.status(400).json({
+                message: firstError,
+                errors: validationResult.error.flatten().fieldErrors,
+            });
+        }
+
+        if (!req.user) {
+            return res.status(401).json({ message: "Unauthorized" });
+        }
+
+        const { id } = req.params;
+
+        if (!id || typeof id !== "string") {
+            return res.status(400).json({
+                message: "ID courses tidak valid",
+            });
+        }
+
+        const updated = await updatedCourses({
+            id,
+            userId: req.user.id,
+            name: validationResult.data.name,
+        });
+
+        return res.status(200).json({
+            message: "Berhasil mengubah nama courses",
+            data: updated,
+        });
+    } catch (error: any) {
+        if (error.message === "COURSES_NOT_FOUND") {
+            return res.status(404).json({
+                message: "Courses tidak ditemukan",
+            });
+        }
+        if (error.message === "COURSES_ALREADY_EXIST") {
+            return res.status(409).json({
+                message: "Courses sudah ada",
+            });
+        }
+        return res.status(500).json({
+            message: "Terjadi kesalahan internal server",
+        });
+    }
+});
 
 export default router

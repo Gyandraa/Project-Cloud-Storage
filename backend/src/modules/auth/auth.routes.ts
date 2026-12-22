@@ -26,6 +26,7 @@ router.post("/register", registerLimiter, async (req, res) => {
             data: newUser
         })
     } catch (error: any) {
+
         if (error.message === "EMAIL_ALREADY_EXISTS") {
             return res.status(409).json({
                 message: "Email sudah terdaftar",
@@ -76,6 +77,7 @@ router.post("/login", loginLimiter, async (req, res) => {
                 message: "Akun Anda belum aktif atau ditangguhkan",
             });
         }
+
         return res.status(500).json({
             message: "Terjadi kesalahan internal server",
         });

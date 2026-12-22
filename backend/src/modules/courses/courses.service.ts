@@ -104,3 +104,35 @@ export async function deletedCourses(data: { id: string, userId: string }) {
         throw error
     }
 }
+
+export async function updatedCourses(data: { id: string, userId: string, name: string }) {
+    try {
+        const checkCourses = await prisma.course.findFirst({
+            where: { id: data.id, userId: data.userId, deletedAt: null }
+        })
+        if (!checkCourses) {
+            throw new Error("COURSES_NOT_FOUND")
+        }
+
+        const existingWithName = await findByName(data.userId, data.name, checkCourses.semesterId)
+
+        if (existingWithName && existingWithName.id !== data.id) {
+            throw new Error("COURSES_ALREADY_EXIST");
+        }
+
+        const updateCourses = await prisma.course.update({
+            where: {
+                id_userId: { id: data.id, userId: data.userId },
+            }, data: {
+                name: data.name,
+            }, select: {
+                id: true,
+                name: true,
+                updatedAt: true
+            }
+        })
+        return updateCourses
+    } catch (error) {
+        throw error
+    }
+}
