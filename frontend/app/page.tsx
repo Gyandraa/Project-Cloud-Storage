@@ -12,7 +12,7 @@ import {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-slate-50/50 text-slate-900">
+    <div className="min-h-screen bg-gray-100 text-slate-900">
       <NavbarSection />
 
       <main className="max-w-7xl mx-auto px-6 lg:px-12 py-12 lg:py-20">
@@ -36,7 +36,7 @@ export default function Home() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href="/register"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm transition-colors"
               >
                 Create Account
                 <ArrowRight className="w-4 h-4" />

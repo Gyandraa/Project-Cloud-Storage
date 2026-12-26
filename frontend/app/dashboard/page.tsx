@@ -1,9 +1,8 @@
-import DashboardForm from "@/features/dashboard/components/dashboardForm"
+import DashboardContainer from "@/features/dashboard/components/dashboardContainer"
 export default function Page() {
     return (
         <div>
-            <h1>Dashboard</h1>
-            <DashboardForm />
+            <DashboardContainer />
         </div>
     )
 }

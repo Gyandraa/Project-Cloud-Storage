@@ -1,10 +1,5 @@
-import { RegisterForm } from "@/features/auth/components/registerForm";
+import { AuthCard } from "@/features/auth/components/AuthCard";
 
 export default function RegisterPage() {
-    return (
-        <div>
-            <h1>Register</h1>
-            <RegisterForm />
-        </div>
-    );
+    return <AuthCard defaultRegister />;
 }

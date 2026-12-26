@@ -4,7 +4,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { api } from "@/app/lib/api";
 import { useRouter } from "next/navigation";
 import { UserType } from "../features/auth/types/types";
-
+import { toast } from "react-toastify";
 interface AuthContextType {
     user: UserType | null;
     loading: boolean;
@@ -33,11 +33,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const logout = async () => {
         try {
             await api.post("/api/auth/logout");
+            toast.success("Logout Berhasil")
         } catch (error) {
             console.error("Logout error:", error);
         } finally {
             setUser(null);
-            router.push("/login");
+            setTimeout(() => {
+                router.push("/login");
+            }, 1000)
         }
     };
 
